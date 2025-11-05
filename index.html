@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- 
+      The <head> section holds "meta" information about your webpage.
+      It's not visible on the page itself, but it tells the browser
+      how to display things, what fonts to load, and what the page title is.
+    -->
+    <meta charset="UTF-8"> <!-- Tells the browser what text characters to use (standard for web) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Helps the page look good on mobile phones -->
+    <title>Business Conference</title> <!-- This is the text that appears in the browser tab -->
+
+    <!-- 
+      This <script> tag loads Tailwind CSS.
+      Tailwind is a "utility-first" CSS framework. It lets us style
+      elements by adding special class names directly in the HTML,
+      like "text-5xl" (makes text big) or "font-black" (makes text very bold).
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 
+      These <link> tags load a custom font ("Orbitron") from Google Fonts.
+      This is what gives your text that futuristic, space-like feel.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- 
+      The <style> tag lets us write our own custom CSS rules
+      that aren't covered by Tailwind.
+    -->
+    <style>
+        /* This rule targets the <body> tag of the whole page */
+        body {
+            /* Apply the custom font "Orbitron" we loaded earlier */
+            font-family: 'Orbitron', sans-serif;
+            
+            /* Apply the galaxy background image */
+            /* This is a royalty-free image from Unsplash */
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');
+            background-size: cover;           /* Make the image cover the entire screen */
+            background-position: center;      /* Center the image */
+            background-repeat: no-repeat;     /* Don't tile the image if it's too small */
+            background-attachment: fixed;     /* Make the background stay in place when scrolling */
+        }
+
+        /* This rule targets any element with the class "marquee-text" */
+        .marquee-text {
+            font-size: 3.25rem; /* 20px */
+            font-weight: 700; /* bold */
+            letter-spacing: 0.1em; /* wide letter spacing */
+            text-transform: uppercase;
+        }
+
+        h1 {
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+
+<!-- 
+  The <body> section holds all the content that you actually SEE on the page,
+  like text, images, etc.
+  
+  The "class" attribute here is using Tailwind CSS to style the body:
+  - bg-black: Sets a black background (as a fallback if the image doesn't load)
+  - text-white: Makes all text white by default
+  - h-screen: Makes the body take up the full height of the screen
+  - flex, flex-col, items-center: These work together to center content horizontally
+  - justify-start: Aligns content to the top
+  - pt-48: Adds "padding-top" of 48 units (this pushes the header down from the top edge)
+  - overflow-hidden: Hides anything that would go off-screen (like scrollbars)
+-->
+<body class="bg-black text-white h-screen flex flex-col items-center justify-start pt-48 overflow-hidden">
+
+    <!-- 
+      <main> is a semantic tag to hold the main content of the page.
+      "text-center" is a Tailwind class that centers all the text inside it.
+    -->
+    <main class="text-center">
+        
+        <!-- 
+          This is your main header.
+          "text-5xl" = large text
+          "md:text-7xl" = on medium screens (like tablets), make it 7xl
+          "lg:text-8xl" = on large screens (desktops), make it 8xl
+          "font-black" = very, very bold
+          "uppercase" = makes all letters capital
+          
+          "style" lets us add specific CSS rules directly. Here, we're
+          adding a "text-shadow" to create that golden glow.
+        -->
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-black uppercase" style="text-shadow: 0 0 15px #FCDA03, 0 0 25px #FCDA03;">
+            BUSINESS CONFERENCE
+        </h1>
+    </main>
+
+    <!-- 
+      This is the marquee (scrolling text) at the bottom.
+      NOTE: The <marquee> tag is very old and not recommended for
+      modern websites, but it's the simplest way to get this effect.
+      
+      - class="...": Tailwind classes to style it (font size, position, background)
+      - behavior="scroll": Makes it scroll
+      - direction="left": Makes it scroll from right to left
+      - scrollamount="12": Sets the speed (higher is faster)
+    -->
+    <marquee class="left-0 text-5xl md:text-7xl lg:text-8xl w-full bg-black bg-opacity-50" 
+             behavior="scroll" 
+             direction="left" 
+             scrollamount="12">
+        
+        <!-- This <span> holds the actual text that will scroll -->
+        <span class="marquee-text text-yellow-300">
+            SPEAKER REVEAL SOON...
+        </span>
+    </marquee>
+        
+</body>
+</html>
